@@ -20,6 +20,7 @@ const ReactAutocomplete: FC<ReactAutocompleteProps> = ({
     handleSelect,
     defaultGetOptionLabel,
     defaultGetOptionValue,
+    handleBlur,
   } = useReactAutocomplete({
     onSearch,
     onSelect,
@@ -31,7 +32,12 @@ const ReactAutocomplete: FC<ReactAutocompleteProps> = ({
 
   return (
     <div>
-      <input placeholder={placeholder} onChange={handleSearch} value={query} />
+      <input
+        placeholder={placeholder}
+        onChange={handleSearch}
+        value={query}
+        onBlur={handleBlur}
+      />
       {loading && <span>Loading...</span>}
       {options.length === 0 && !loading && query.length > 0 && (
         <span>No results found</span>

@@ -93,11 +93,26 @@ export const useReactAutocomplete = (
     onSelect(option);
   };
 
+  const handleBlur = () => {
+    if (!selected) {
+      isUserEditing.current = false;
+      setQuery("");
+      onSelect(null);
+      return;
+    }
+    const selectedLabel =
+      getOptionLabel?.(selected) || defaultGetOptionLabel(selected);
+    if (selected && query !== selectedLabel) {
+      handleSearch({ target: { value: selectedLabel } } as any);
+    }
+  };
+
   return {
     query,
     handleSearch,
     handleSelect,
     defaultGetOptionLabel,
     defaultGetOptionValue,
+    handleBlur,
   };
 };
